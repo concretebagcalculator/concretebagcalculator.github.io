@@ -16,9 +16,8 @@ p{margin:.55em 0} a{color:var(--indigo2)} a:hover{color:var(--coral-d)}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Georgia,serif;
  font-size:1.28rem;font-weight:700;line-height:1.05}
 .brand em{display:block;font-style:normal;color:#ffb3ad;font-size:1.28rem}
-.brand-mark{width:34px;height:34px;flex:0 0 34px;background:var(--grey);border-radius:4px;position:relative;
- box-shadow:inset 0 -9px 0 var(--grey2)}
-.brand-mark::after{content:"";position:absolute;left:6px;right:6px;top:7px;height:5px;background:var(--coral);border-radius:2px}
+.brand-mark{width:52px;height:52px;flex:0 0 52px;background:#fff;border-radius:10px;object-fit:contain}
+.foot-logo{width:40px;height:40px;background:#fff;border-radius:8px;object-fit:contain;vertical-align:middle;margin-right:10px}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
 .top nav a{color:#dfe1f5;text-decoration:none;padding:7px 11px;border-radius:999px;font-size:.95rem}
 .top nav a:hover{background:rgba(255,255,255,.12);color:#fff}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://concretebagcalculator.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://concretebagcalculator.github.io/</loc><image:image><image:loc>https://concretebagcalculator.github.io/logo.png</image:loc><image:title>Concrete Bag Calculator logo</image:title></image:image><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://concretebagcalculator.github.io/how-many-bags-of-concrete-do-i-need.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://concretebagcalculator.github.io/concrete-bags-per-cubic-yard.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://concretebagcalculator.github.io/concrete-bag-coverage-chart.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
