@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://concretebagcalculator.github.io/sitemap.xml

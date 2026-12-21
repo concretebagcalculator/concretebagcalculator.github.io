@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Bag Calculator — How Many Bags of Concrete Do I Need?</title>
+<meta name="description" content="Free concrete bag calculator for slabs, round pads, fence-post holes and footings. 40/50/60/80 lb and 20/25 kg bags, US & metric, waste, weight and ready-mix cost comparison.">
+<link rel="canonical" href="https://concretebagcalculator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Concrete Bag Calculator — How Many Bags of Concrete Do I Need?">
+<meta property="og:description" content="Free concrete bag calculator for slabs, round pads, fence-post holes and footings. 40/50/60/80 lb and 20/25 kg bags, US & metric, waste, weight and ready-mix cost comparison.">
+<meta property="og:url" content="https://concretebagcalculator.github.io/">
+<meta property="og:site_name" content="Concrete Bag Calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Concrete Bag Calculator — How Many Bags of Concrete Do I Need?">
+<meta name="twitter:description" content="Free concrete bag calculator for slabs, round pads, fence-post holes and footings. 40/50/60/80 lb and 20/25 kg bags, US & metric, waste, weight and ready-mix cost comparison.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 80 lb bags of concrete do I need for a 10\u00d710 slab?", "acceptedAnswer": {"@type": "Answer", "text": "A 10\u00d710 ft slab poured 4 inches thick is 33.3 cubic feet (1.23 cubic yards). An 80 lb bag yields about 0.60 cubic feet, so you need 56 bags with no waste allowance, or 62 bags with the recommended 10% extra for spillage, uneven subgrade and over-excavation."}}, {"@type": "Question", "name": "How many bags of concrete are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "One cubic yard is 27 cubic feet. That is 45 \u00d7 80 lb bags, 60 \u00d7 60 lb bags, 72 \u00d7 50 lb bags or 90 \u00d7 40 lb bags. In the UK, a cubic metre needs roughly 86 \u00d7 25 kg bags. Add about 10% for waste on a real pour."}}, {"@type": "Question", "name": "How much does an 80 lb bag of concrete cover?", "acceptedAnswer": {"@type": "Answer", "text": "An 80 lb bag yields about 0.60 cubic feet of mixed concrete. Spread 4 inches thick that covers about 1.8 square feet; at 2 inches thick about 3.6 square feet; at 6 inches thick about 1.2 square feet."}}, {"@type": "Question", "name": "How many bags of concrete do I need for a fence post?", "acceptedAnswer": {"@type": "Answer", "text": "A typical 12 inch diameter hole, 36 inches deep, around a 4\u00d74 post (3.5\u00d73.5 inches actual) takes about 2.10 cubic feet of concrete once the post displacement is subtracted \u2014 that is 4 \u00d7 80 lb bags per post including 10% waste, or about 39 bags for 10 posts bought together."}}, {"@type": "Question", "name": "Should I buy bags or ready-mix concrete?", "acceptedAnswer": {"@type": "Answer", "text": "Bags suit small, phased jobs under roughly 1 cubic yard. Beyond about 1\u20132 cubic yards (45\u201390 \u00d7 80 lb bags) ready-mix usually wins on cost per yard, mixing time and consistency, even after delivery and short-load fees. The calculator above compares both when you enter prices."}}, {"@type": "Question", "name": "How much water do I add to a bag of concrete?", "acceptedAnswer": {"@type": "Answer", "text": "As a rough guide, about 3 litres (roughly 6 pints / 0.8 US gallons) per 80 lb bag, scaled by bag weight \u2014 but always follow the instructions printed on your bag, and add water gradually. Too much water weakens the finished concrete."}}]}</script>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Concrete Bag<em>Calculator</em></span></a>
+<nav aria-label="Main"><a href="index.html" class="on" aria-current="page">Calculator</a><a href="how-many-bags-of-concrete-do-i-need.html">How Many Bags?</a><a href="concrete-bags-per-cubic-yard.html">Bags per Cubic Yard</a><a href="concrete-bag-coverage-chart.html">Coverage Chart</a><a href="concrete-for-fence-posts-and-footings.html">Posts &amp; Footings</a><a href="concrete-bag-cost.html">Bag Cost</a></nav>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</header>
+
+<section class="hero"><div class="wrap">
+<p class="kicker">Free concrete bag calculator</p>
+<h1>Concrete Bag Calculator — How Many Bags Do You Need?</h1>
+<p>Work out exactly how many bags of concrete mix to buy for a slab, round pad, fence-post holes,
+tube footings or a known volume — in 40, 50, 60 and 80 lb US bags or 20 kg and 25 kg UK bags,
+with waste allowance, weight, water and a bags-vs-ready-mix cost check built in.</p>
+</div></section>
+<main><div class="wrap">
+
+<section class="calc" aria-label="Concrete bag calculator">
+<div class="calc-in">
+<div class="unit-toggle" role="group" aria-label="Units">
+<button type="button" id="unit-us" aria-pressed="true">US (ft / in)</button>
+<button type="button" id="unit-metric" aria-pressed="false">Metric (m / cm)</button>
+</div>
+<div class="tabs" role="group" aria-label="Project type">
+<button type="button" data-mode="slab" aria-pressed="true">Slab / rectangle</button>
+<button type="button" data-mode="round" aria-pressed="false">Round pad</button>
+<button type="button" data-mode="post" aria-pressed="false">Post holes</button>
+<button type="button" data-mode="tube" aria-pressed="false">Tube / footing</button>
+<button type="button" data-mode="volume" aria-pressed="false">Known volume</button>
+</div>
+
+<div class="fields mode-panel active" id="panel-slab">
+<div class="field"><label for="slab-l">Length <span class="u" data-u="len">(ft)</span></label>
+<input id="slab-l" type="number" inputmode="decimal" min="0" step="any" value="10" data-kind="len"></div>
+<div class="field"><label for="slab-w">Width <span class="u" data-u="len">(ft)</span></label>
+<input id="slab-w" type="number" inputmode="decimal" min="0" step="any" value="10" data-kind="len"></div>
+<div class="field"><label for="slab-t">Thickness <span class="u" data-u="thick">(inches)</span></label>
+<input id="slab-t" type="number" inputmode="decimal" min="0" step="any" value="4" data-kind="thick"></div>
+<div class="field"><label for="slab-q">Number of slabs</label>
+<input id="slab-q" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+</div>
+
+<div class="fields mode-panel" id="panel-round">
+<div class="field"><label for="round-d">Diameter <span class="u" data-u="len">(ft)</span></label>
+<input id="round-d" type="number" inputmode="decimal" min="0" step="any" value="8" data-kind="len"></div>
+<div class="field"><label for="round-t">Thickness <span class="u" data-u="thick">(inches)</span></label>
+<input id="round-t" type="number" inputmode="decimal" min="0" step="any" value="4" data-kind="thick"></div>
+<div class="field"><label for="round-q">Number of pads</label>
+<input id="round-q" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+</div>
+
+<div class="fields mode-panel" id="panel-post">
+<div class="field"><label for="post-hd">Hole diameter <span class="u" data-u="thick">(inches)</span></label>
+<input id="post-hd" type="number" inputmode="decimal" min="0" step="any" value="12" data-kind="thick"></div>
+<div class="field"><label for="post-depth">Hole depth <span class="u" data-u="thick">(inches)</span></label>
+<input id="post-depth" type="number" inputmode="decimal" min="0" step="any" value="36" data-kind="thick"></div>
+<div class="field"><label for="post-pw">Post width <span class="u" data-u="thick">(inches)</span></label>
+<input id="post-pw" type="number" inputmode="decimal" min="0" step="any" value="3.5" data-kind="thick"></div>
+<div class="field"><label for="post-pd">Post depth <span class="u" data-u="thick">(inches)</span></label>
+<input id="post-pd" type="number" inputmode="decimal" min="0" step="any" value="3.5" data-kind="thick"></div>
+<div class="field"><label for="post-q">Number of holes / posts</label>
+<input id="post-q" type="number" inputmode="numeric" min="1" step="1" value="10"></div>
+</div>
+
+<div class="fields mode-panel" id="panel-tube">
+<div class="field"><label for="tube-d">Diameter <span class="u" data-u="thick">(inches)</span></label>
+<input id="tube-d" type="number" inputmode="decimal" min="0" step="any" value="12" data-kind="thick"></div>
+<div class="field"><label for="tube-h">Height / length <span class="u" data-u="len">(ft)</span></label>
+<input id="tube-h" type="number" inputmode="decimal" min="0" step="any" value="4" data-kind="len"></div>
+<div class="field"><label for="tube-q">Quantity</label>
+<input id="tube-q" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+</div>
+
+<div class="fields mode-panel" id="panel-volume">
+<div class="field"><label for="vol-v">Volume</label>
+<input id="vol-v" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+<div class="field"><label for="vol-u">Volume unit</label>
+<select id="vol-u">
+<option value="cuyd" selected>Cubic yards</option>
+<option value="cuft">Cubic feet</option>
+<option value="m3">Cubic metres (m³)</option>
+</select></div>
+</div>
+
+<p class="sub-h">Bags, waste &amp; cost</p>
+<div class="fields">
+<div class="field"><label for="bag-size">Bag size</label>
+<select id="bag-size">
+<option value="80lb" selected>80 lb bag (US)</option>
+<option value="60lb">60 lb bag (US)</option>
+<option value="50lb">50 lb bag (US)</option>
+<option value="40lb">40 lb bag (US)</option>
+<option value="25kg">25 kg bag (UK)</option>
+<option value="20kg">20 kg bag (UK)</option>
+</select></div>
+<div class="field"><label for="waste">Extra for waste <span class="u">(%)</span></label>
+<input id="waste" type="number" inputmode="decimal" min="0" max="100" step="any" value="10"></div>
+<div class="field"><label for="price-bag">Price per bag <span class="u">(optional)</span></label>
+<input id="price-bag" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 5.50"></div>
+<div class="field"><label for="price-rm">Ready-mix price <span class="u" id="rm-unit">(per cubic yard, optional)</span></label>
+<input id="price-rm" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 180"></div>
+</div>
+<p class="fine" style="color:#565a73">Yields used: 40 lb ≈ 0.30, 50 lb ≈ 0.375, 60 lb ≈ 0.45, 80 lb ≈ 0.60 cu ft;
+25 kg ≈ 0.0117 m³, 20 kg ≈ 0.0094 m³. Yields are approximate — check the bag you buy.</p>
+</div>
+
+<div class="calc-out" aria-live="polite">
+<h2>Your estimate</h2>
+<div class="big-result">
+<div class="n" id="res-bags">62</div>
+<div class="what" id="res-bags-what">× 80 lb bags</div>
+</div>
+<ul class="res-list">
+<li><span>Concrete volume (net)</span><strong id="res-vol">—</strong></li>
+<li><span>With waste allowance</span><strong id="res-vol-w">—</strong></li>
+<li><span>Total dry weight</span><strong id="res-weight">—</strong></li>
+<li><span>Approx. mixing water</span><strong id="res-water">—</strong></li>
+<li id="res-pallet-row" hidden><span>Pallets</span><strong id="res-pallet">—</strong></li>
+<li id="res-cost-row" hidden><span>Bag cost</span><strong id="res-cost">—</strong></li>
+<li id="res-rm-row" hidden><span>Ready-mix cost (net volume)</span><strong id="res-rm">—</strong></li>
+</ul>
+<p style="margin:4px 0 2px;font-weight:700;color:#fff">Same job in every bag size</p>
+<div class="tbl-wrap" style="border:0;margin:6px 0">
+<table class="mini-table" aria-label="Bags needed by bag size">
+<thead><tr><th>Bag size</th><th class="num">Yield / bag</th><th class="num">Bags</th></tr></thead>
+<tbody id="res-table"></tbody>
+</table>
+</div>
+<div class="advice" id="res-advice" hidden><p id="res-advice-text"></p></div>
+<p class="fine">Bag counts are rounded up and include your waste allowance. Net volume is the exact geometric
+volume; the waste figure is what you should actually buy for.</p>
+</div>
+</section>
+
+<section class="card prose">
+<h2>How the calculator works</h2>
+<p>Every bag count on this page comes from one idea: work out the volume of wet concrete your project
+needs, add a little extra for waste, then divide by what one bag actually yields once mixed. The only
+thing that changes between project types is how the volume is measured.</p>
+<div class="formula">Bags needed = <strong>volume × (1 + waste %)</strong> ÷ <strong>yield per bag</strong>, rounded up</div>
+<p>For a rectangular slab the volume is length × width × thickness. A round pad or a tube footing is a
+cylinder, so the volume is π × radius² × depth. Post holes are cylinders too, but the calculator
+subtracts the volume the post itself displaces, because you do not need concrete where the timber sits.
+That one detail is why a 12 inch × 36 inch hole around a 4×4 post needs about 2.10 cubic feet, not the
+2.36 cubic feet of the empty hole.</p>
+<h3>Bag yields used here</h3>
+<p>Pre-mixed concrete bags are sold by dry weight, but what matters is the mixed yield printed on the bag.
+The standard figures used by this calculator — and by most US manufacturers — are 0.30 cubic feet for a
+40 lb bag, 0.375 for 50 lb, 0.45 for 60 lb and 0.60 cubic feet for an 80 lb bag. UK 25 kg bags of
+pre-mix yield roughly 0.0117 cubic metres (about 0.41 cubic feet) and 20 kg bags roughly 0.0094 cubic
+metres. Yields vary a little by brand and mix, so treat these as planning figures and check your bag.</p>
+<div class="tbl-wrap"><table>
+<caption>Standard bag yields and bags per cubic yard / cubic metre (before waste)</caption>
+<thead><tr><th>Bag size</th><th class="num">Yield per bag</th><th class="num">Bags per cu yd</th><th class="num">Bags per m³</th></tr></thead>
+<tbody>
+<tr><td>80 lb</td><td class="num">0.60 cu ft</td><td class="num">45</td><td class="num">59</td></tr>
+<tr><td>60 lb</td><td class="num">0.45 cu ft</td><td class="num">60</td><td class="num">79</td></tr>
+<tr><td>50 lb</td><td class="num">0.375 cu ft</td><td class="num">72</td><td class="num">95</td></tr>
+<tr><td>40 lb</td><td class="num">0.30 cu ft</td><td class="num">90</td><td class="num">118</td></tr>
+<tr><td>25 kg (UK)</td><td class="num">≈0.0117 m³</td><td class="num">66</td><td class="num">86</td></tr>
+<tr><td>20 kg (UK)</td><td class="num">≈0.0094 m³</td><td class="num">82</td><td class="num">107</td></tr>
+</tbody></table></div>
+<h3>Worked example: 10×10 ft slab, 4 inches thick</h3>
+<p>The calculator opens with this classic example already filled in. The slab volume is
+10 × 10 × (4 ÷ 12) = 33.33 cubic feet, which is 1.23 cubic yards or 0.94 cubic metres. Adding the
+default 10% waste allowance gives 36.67 cubic feet (1.36 cubic yards) to buy for. Divided by the
+0.60 cubic foot yield of an 80 lb bag, that is 61.1 bags, rounded up to <strong>62 bags</strong>.
+The same pour takes 82 × 60 lb bags, 98 × 50 lb or 123 × 40 lb — or 89 × 25 kg bags in the UK.
+Without any waste allowance it would be 56 × 80 lb bags, but running short mid-pour is far more
+expensive than one unopened bag you can return, which is why 10% is the default.</p>
+<p>Notice the weight: 62 × 80 lb is 4,960 lb of dry mix — about 2.5 US tons, or roughly one and a half
+pallets (an 80 lb pallet holds 42 bags). That is several pickup loads, which is exactly the point where
+the ready-mix comparison in the calculator starts to matter. See our
+<a href="concrete-bag-cost.html">bag cost guide</a> for where the crossover sits.</p>
+<h3>Choosing a waste allowance</h3>
+<p>Five percent is enough for a small, well-formed job on flat ground, like a single footing. Ten percent
+suits most slabs and post-hole runs. Go to 15% when the subgrade is uneven, the forms are rough, you are
+pouring against soil rather than boards, or the ground slopes — all of these quietly eat concrete.
+Thickness is the biggest trap: a slab that averages 4.5 inches instead of 4 uses 12.5% more concrete,
+and no bag calculator can see your subgrade. Screed and compact the base, and measure thickness in a
+few places before you order.</p>
+<h3>Common slab sizes at a glance</h3>
+<div class="tbl-wrap"><table>
+<caption>80 lb bags for common slabs, 4 inches thick, including 10% waste</caption>
+<thead><tr><th>Slab size</th><th class="num">Volume (cu ft)</th><th class="num">Volume (cu yd)</th><th class="num">80 lb bags</th></tr></thead>
+<tbody>
+<tr><td>4 × 4 ft</td><td class="num">5.33</td><td class="num">0.20</td><td class="num">10</td></tr>
+<tr><td>6 × 6 ft</td><td class="num">12.00</td><td class="num">0.44</td><td class="num">22</td></tr>
+<tr><td>8 × 8 ft</td><td class="num">21.33</td><td class="num">0.79</td><td class="num">40</td></tr>
+<tr><td>10 × 10 ft</td><td class="num">33.33</td><td class="num">1.23</td><td class="num">62</td></tr>
+<tr><td>10 × 12 ft</td><td class="num">40.00</td><td class="num">1.48</td><td class="num">74</td></tr>
+<tr><td>12 × 12 ft</td><td class="num">48.00</td><td class="num">1.78</td><td class="num">88</td></tr>
+<tr><td>16 × 16 ft</td><td class="num">85.33</td><td class="num">3.16</td><td class="num">157</td></tr>
+<tr><td>20 × 20 ft</td><td class="num">133.33</td><td class="num">4.94</td><td class="num">245</td></tr>
+</tbody></table></div>
+<p>Thickness matters as much as footprint. That same 10×10 ft slab needs 31 bags at 2 inches thick,
+46 at 3 inches, 62 at 4 inches, 77 at 5 inches and 92 at 6 inches (80 lb bags, 10% waste). Driveways
+and anything carrying vehicles generally want at least 4 inches, and 5–6 inches where loads are heavy —
+check local guidance for your project rather than guessing.</p>
+<h3>Mistakes that leave people short</h3>
+<ul>
+<li><strong>Forgetting to convert inches to feet.</strong> Thickness must be divided by 12 before it
+meets length and width in feet. The calculator does this for you; on paper it is the number one error.</li>
+<li><strong>Using the bag's dry volume.</strong> A bag's contents look like more than 0.60 cubic feet
+loose in the sack, but mixed and compacted yield is what counts.</li>
+<li><strong>Rounding down.</strong> 61.1 bags means buy 62. Concrete does not stretch.</li>
+<li><strong>Ignoring the post in post holes</strong> — or the opposite, forgetting that a flared,
+bell-bottomed hole holds much more than a straight one.</li>
+<li><strong>Underestimating weight and mixing time.</strong> Sixty-two 80 lb bags is 62 lifts, 62 mixes
+and about 190 litres of water. Plan help, a mixer, or ready-mix accordingly.</li>
+</ul>
+</section>
+
+<section class="card prose">
+<h2>Concrete bag guides</h2>
+<div class="grid">
+<div class="guide-card"><h3><a href="how-many-bags-of-concrete-do-i-need.html">How many bags of concrete do I need?</a></h3>
+<p>The step-by-step method for slabs, pads and holes, with worked examples you can check by hand.</p></div>
+<div class="guide-card"><h3><a href="concrete-bags-per-cubic-yard.html">Concrete bags per cubic yard</a></h3>
+<p>45 × 80 lb bags make a cubic yard — plus every other bag size, cubic metres, and pallet counts.</p></div>
+<div class="guide-card"><h3><a href="concrete-bag-coverage-chart.html">Concrete bag coverage chart</a></h3>
+<p>Square feet covered per bag at 2, 3, 4 and 6 inches thick, and full slab-size charts.</p></div>
+<div class="guide-card"><h3><a href="concrete-for-fence-posts-and-footings.html">Concrete for fence posts &amp; footings</a></h3>
+<p>Hole sizes, post displacement, tube footings and how many bags per post in practice.</p></div>
+<div class="guide-card"><h3><a href="concrete-bag-cost.html">Concrete bag cost</a></h3>
+<p>What bags really cost per cubic yard versus ready-mix, and when to switch.</p></div>
+</div>
+</section>
+<section class="card prose"><h2>Frequently asked questions</h2><details><summary>How many 80 lb bags of concrete do I need for a 10×10 slab?</summary><p>A 10×10 ft slab poured 4 inches thick is 33.3 cubic feet (1.23 cubic yards). An 80 lb bag yields about 0.60 cubic feet, so you need 56 bags with no waste allowance, or 62 bags with the recommended 10% extra for spillage, uneven subgrade and over-excavation.</p></details><details><summary>How many bags of concrete are in a cubic yard?</summary><p>One cubic yard is 27 cubic feet. That is 45 × 80 lb bags, 60 × 60 lb bags, 72 × 50 lb bags or 90 × 40 lb bags. In the UK, a cubic metre needs roughly 86 × 25 kg bags. Add about 10% for waste on a real pour.</p></details><details><summary>How much does an 80 lb bag of concrete cover?</summary><p>An 80 lb bag yields about 0.60 cubic feet of mixed concrete. Spread 4 inches thick that covers about 1.8 square feet; at 2 inches thick about 3.6 square feet; at 6 inches thick about 1.2 square feet.</p></details><details><summary>How many bags of concrete do I need for a fence post?</summary><p>A typical 12 inch diameter hole, 36 inches deep, around a 4×4 post (3.5×3.5 inches actual) takes about 2.10 cubic feet of concrete once the post displacement is subtracted — that is 4 × 80 lb bags per post including 10% waste, or about 39 bags for 10 posts bought together.</p></details><details><summary>Should I buy bags or ready-mix concrete?</summary><p>Bags suit small, phased jobs under roughly 1 cubic yard. Beyond about 1–2 cubic yards (45–90 × 80 lb bags) ready-mix usually wins on cost per yard, mixing time and consistency, even after delivery and short-load fees. The calculator above compares both when you enter prices.</p></details><details><summary>How much water do I add to a bag of concrete?</summary><p>As a rough guide, about 3 litres (roughly 6 pints / 0.8 US gallons) per 80 lb bag, scaled by bag weight — but always follow the instructions printed on your bag, and add water gradually. Too much water weakens the finished concrete.</p></details></section>
+</div></main>
+
+<script>
+/* CALC-MATH-START */
+var BAG_SIZES = {
+  "40lb": {label:"40 lb", yieldCuFt:0.30,  weightLb:40,  weightKg:18.14, perPallet:null},
+  "50lb": {label:"50 lb", yieldCuFt:0.375, weightLb:50,  weightKg:22.68, perPallet:null},
+  "60lb": {label:"60 lb", yieldCuFt:0.45,  weightLb:60,  weightKg:27.22, perPallet:56},
+  "80lb": {label:"80 lb", yieldCuFt:0.60,  weightLb:80,  weightKg:36.29, perPallet:42},
+  "20kg": {label:"20 kg", yieldCuFt:0.332, weightLb:44.09, weightKg:20, perPallet:null},
+  "25kg": {label:"25 kg", yieldCuFt:0.413, weightLb:55.12, weightKg:25, perPallet:null}
+};
+var CUFT_PER_CUYD = 27, CUFT_PER_M3 = 35.3147, M_PER_FT = 0.3048, CM_PER_IN = 2.54;
+function slabVolumeCuFt(lFt, wFt, tIn, qty){ return lFt * wFt * (tIn/12) * (qty||1); }
+function roundPadVolumeCuFt(dFt, tIn, qty){ var r=dFt/2; return Math.PI*r*r*(tIn/12)*(qty||1); }
+function cylinderVolumeCuFt(dIn, hFt, qty){ var r=(dIn/12)/2; return Math.PI*r*r*hFt*(qty||1); }
+function postHoleVolumeCuFt(holeDiaIn, holeDepthIn, postWIn, postDIn, qty){
+  var r=(holeDiaIn/12)/2, depthFt=holeDepthIn/12;
+  var hole = Math.PI*r*r*depthFt;
+  var post = (postWIn/12)*(postDIn/12)*depthFt;
+  return Math.max(0, hole-post) * (qty||1);
+}
+function bagsNeeded(volumeCuFt, wastePct, yieldCuFt){
+  if(!(volumeCuFt>0) || !(yieldCuFt>0)) return 0;
+  return Math.ceil(volumeCuFt * (1 + (wastePct||0)/100) / yieldCuFt - 1e-9);
+}
+function waterLitres(totalKg){ return totalKg * 0.085; }
+/* CALC-MATH-END */
+
+(function(){
+  var mode = "slab", units = "us";
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+  // convert a field value to feet (len) or inches (thick) for the math layer
+  function lenFt(id){ var v=num(id); return units==="us" ? v : v / M_PER_FT; }
+  function thickIn(id){ var v=num(id); return units==="us" ? v : v / CM_PER_IN; }
+
+  function volumeCuFt(){
+    if(mode==="slab")  return slabVolumeCuFt(lenFt("slab-l"), lenFt("slab-w"), thickIn("slab-t"), Math.max(1,num("slab-q")||1));
+    if(mode==="round") return roundPadVolumeCuFt(lenFt("round-d"), thickIn("round-t"), Math.max(1,num("round-q")||1));
+    if(mode==="post")  return postHoleVolumeCuFt(thickIn("post-hd"), thickIn("post-depth"), thickIn("post-pw"), thickIn("post-pd"), Math.max(1,num("post-q")||1));
+    if(mode==="tube")  return cylinderVolumeCuFt(thickIn("tube-d"), lenFt("tube-h"), Math.max(1,num("tube-q")||1));
+    var v=num("vol-v"), u=$("vol-u").value;
+    return u==="cuft" ? v : u==="m3" ? v*CUFT_PER_M3 : v*CUFT_PER_CUYD;
+  }
+
+  function fmt(n, d){ return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  function update(){
+    var vol = volumeCuFt(), waste = Math.min(100, Math.max(0, num("waste")));
+    var key = $("bag-size").value, bag = BAG_SIZES[key];
+    var bags = bagsNeeded(vol, waste, bag.yieldCuFt);
+    var volW = vol * (1 + waste/100);
+    $("res-bags").textContent = bags.toLocaleString("en-US");
+    $("res-bags-what").textContent = "× " + bag.label + " bags";
+    $("res-vol").textContent = fmt(vol,2)+" cu ft · "+fmt(vol/CUFT_PER_CUYD,2)+" cu yd · "+fmt(vol/CUFT_PER_M3,3)+" m³";
+    $("res-vol-w").textContent = fmt(volW,2)+" cu ft · "+fmt(volW/CUFT_PER_CUYD,2)+" cu yd · "+fmt(volW/CUFT_PER_M3,3)+" m³";
+    var totalLb = bags*bag.weightLb, totalKg = bags*bag.weightKg;
+    $("res-weight").textContent = fmt(totalLb,0)+" lb ("+fmt(totalLb/2000,2)+" US tons) · "+fmt(totalKg,0)+" kg";
+    var litres = waterLitres(totalKg);
+    $("res-water").textContent = fmt(litres,0)+" litres · "+fmt(litres*0.264172,1)+" US gal";
+    if(bag.perPallet && bags > bag.perPallet){
+      $("res-pallet-row").hidden = false;
+      $("res-pallet").textContent = "≈ "+fmt(bags/bag.perPallet,2)+" pallets ("+bag.perPallet+" bags/pallet)";
+    } else { $("res-pallet-row").hidden = true; }
+    var priceBag = num("price-bag"), priceRm = num("price-rm");
+    if(priceBag>0){ $("res-cost-row").hidden=false;
+      $("res-cost").textContent = fmt(bags*priceBag,2)+" ("+bags+" × "+fmt(priceBag,2)+")";
+    } else $("res-cost-row").hidden = true;
+    if(priceRm>0){ $("res-rm-row").hidden=false;
+      var rmVol = units==="us" ? vol/CUFT_PER_CUYD : vol/CUFT_PER_M3;
+      $("res-rm").textContent = fmt(rmVol*priceRm,2)+" + delivery / short-load fees";
+    } else $("res-rm-row").hidden = true;
+
+    var order = ["80lb","60lb","50lb","40lb","25kg","20kg"], rows = "";
+    order.forEach(function(k){
+      var b = BAG_SIZES[k];
+      var yieldTxt = (k==="25kg"||k==="20kg")
+        ? fmt(b.yieldCuFt/CUFT_PER_M3,4)+" m³" : fmt(b.yieldCuFt,3).replace(/0$/,"")+" cu ft";
+      rows += '<tr'+(k===key?' class="sel"':'')+'><td>'+b.label+'</td><td class="num">'+yieldTxt+
+              '</td><td class="num">'+bagsNeeded(vol,waste,b.yieldCuFt).toLocaleString("en-US")+"</td></tr>";
+    });
+    $("res-table").innerHTML = rows;
+
+    var cuYd = vol/CUFT_PER_CUYD, advice = "";
+    if(cuYd >= 2) advice = "This is a large pour ("+fmt(cuYd,2)+" cu yd). At this size ready-mix concrete is usually cheaper, far less mixing, and more consistent than "+bags.toLocaleString("en-US")+" bags — get a ready-mix quote before buying bags.";
+    else if(cuYd >= 1) advice = "At "+fmt(cuYd,2)+" cu yd you are at the crossover point: bags still work, but compare a ready-mix quote (including delivery and any short-load fee) — it often wins above about 1–2 cu yd.";
+    $("res-advice").hidden = !advice;
+    $("res-advice-text").textContent = advice;
+  }
+
+  document.querySelectorAll(".tabs button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      mode = btn.getAttribute("data-mode");
+      document.querySelectorAll(".tabs button").forEach(function(b){
+        b.setAttribute("aria-pressed", b===btn ? "true" : "false"); });
+      document.querySelectorAll(".mode-panel").forEach(function(p){
+        p.classList.toggle("active", p.id === "panel-"+mode); });
+      update();
+    });
+  });
+
+  function setUnits(u){
+    if(u === units) return;
+    document.querySelectorAll("input[data-kind]").forEach(function(inp){
+      var v = parseFloat(inp.value); if(isNaN(v)) return;
+      if(inp.getAttribute("data-kind")==="len")
+        inp.value = Math.round((u==="metric" ? v*M_PER_FT : v/M_PER_FT)*1000)/1000;
+      else
+        inp.value = Math.round((u==="metric" ? v*CM_PER_IN : v/CM_PER_IN)*100)/100;
+    });
+    units = u;
+    $("unit-us").setAttribute("aria-pressed", u==="us" ? "true" : "false");
+    $("unit-metric").setAttribute("aria-pressed", u==="metric" ? "true" : "false");
+    document.querySelectorAll("[data-u='len']").forEach(function(s){
+      s.textContent = u==="us" ? "(ft)" : "(metres)"; });
+    document.querySelectorAll("[data-u='thick']").forEach(function(s){
+      s.textContent = u==="us" ? "(inches)" : "(cm)"; });
+    $("rm-unit").textContent = u==="us" ? "(per cubic yard, optional)" : "(per cubic metre, optional)";
+    update();
+  }
+  $("unit-us").addEventListener("click", function(){ setUnits("us"); });
+  $("unit-metric").addEventListener("click", function(){ setUnits("metric"); });
+
+  document.querySelectorAll(".calc input, .calc select").forEach(function(el){
+    el.addEventListener("input", update); el.addEventListener("change", update);
+  });
+  update();
+})();
+</script>
+<footer>
+<div class="wrap foot-grid">
+<div>
+<p class="foot-brand">Concrete Bag Calculator</p>
+<p>Free, fast bag-count estimates for slabs, pads, post holes and footings — in US and metric units, with no sign-up.</p>
+</div>
+<div><p class="foot-h">Guides</p><ul><li><a href="index.html">Calculator</a></li><li><a href="how-many-bags-of-concrete-do-i-need.html">How Many Bags?</a></li><li><a href="concrete-bags-per-cubic-yard.html">Bags per Cubic Yard</a></li><li><a href="concrete-bag-coverage-chart.html">Coverage Chart</a></li><li><a href="concrete-for-fence-posts-and-footings.html">Posts &amp; Footings</a></li><li><a href="concrete-bag-cost.html">Bag Cost</a></li></ul></div>
+<div><p class="foot-h">Site</p><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+</div>
+<div class="wrap foot-base"><p>Estimates only — always check the yield printed on your bag and local building requirements. See our <a href="disclaimer.html">disclaimer</a>.</p></div>
+</footer>
+</body>
+</html>
