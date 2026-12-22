@@ -127,10 +127,12 @@ with waste allowance, weight, water and a bags-vs-ready-mix cost check built in.
 </select></div>
 <div class="field"><label for="waste">Extra for waste <span class="u">(%)</span></label>
 <input id="waste" type="number" inputmode="decimal" min="0" max="100" step="any" value="10"></div>
-<div class="field"><label for="price-bag">Price per bag <span class="u">(optional)</span></label>
+<div class="field"><label for="price-bag">Price per bag <span class="u">(<span data-currency>$</span>, optional)</span></label>
 <input id="price-bag" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 5.50"></div>
-<div class="field"><label for="price-rm">Ready-mix price <span class="u" id="rm-unit">(per cubic yard, optional)</span></label>
+<div class="field"><label for="price-rm">Ready-mix price <span class="u" id="rm-unit">(per cubic yard, <span data-currency>$</span>, optional)</span></label>
 <input id="price-rm" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 180"></div>
+<div class="field"><label for="yield-bag">Yield per bag <span class="u" id="yield-unit">(cu ft, printed on the bag)</span></label>
+<input id="yield-bag" type="number" inputmode="decimal" min="0" step="any" value="0.6"></div>
 </div>
 <p class="fine" style="color:#565a73">Yields used: 40 lb ≈ 0.30, 50 lb ≈ 0.375, 60 lb ≈ 0.45, 80 lb ≈ 0.60 cu ft;
 25 kg ≈ 0.0117 m³, 20 kg ≈ 0.0094 m³. Yields are approximate — check the bag you buy.</p>
@@ -159,6 +161,7 @@ with waste allowance, weight, water and a bags-vs-ready-mix cost check built in.
 </table>
 </div>
 <div class="advice" id="res-advice" hidden><p id="res-advice-text"></p></div>
+<div class="res-actions"><button type="button" id="copy-result">Copy result</button><button type="button" id="print-result">Print result</button></div>
 <p class="fine">Bag counts are rounded up and include your waste allowance. Net volume is the exact geometric
 volume; the waste figure is what you should actually buy for.</p>
 </div>
@@ -212,18 +215,19 @@ Thickness is the biggest trap: a slab that averages 4.5 inches instead of 4 uses
 and no bag calculator can see your subgrade. Screed and compact the base, and measure thickness in a
 few places before you order.</p>
 <h3>Common slab sizes at a glance</h3>
+<p>Tap a row to load that slab into the calculator.</p>
 <div class="tbl-wrap"><table>
 <caption>80 lb bags for common slabs, 4 inches thick, including 10% waste</caption>
 <thead><tr><th>Slab size</th><th class="num">Volume (cu ft)</th><th class="num">Volume (cu yd)</th><th class="num">80 lb bags</th></tr></thead>
 <tbody>
-<tr><td>4 × 4 ft</td><td class="num">5.33</td><td class="num">0.20</td><td class="num">10</td></tr>
-<tr><td>6 × 6 ft</td><td class="num">12.00</td><td class="num">0.44</td><td class="num">22</td></tr>
-<tr><td>8 × 8 ft</td><td class="num">21.33</td><td class="num">0.79</td><td class="num">40</td></tr>
-<tr><td>10 × 10 ft</td><td class="num">33.33</td><td class="num">1.23</td><td class="num">62</td></tr>
-<tr><td>10 × 12 ft</td><td class="num">40.00</td><td class="num">1.48</td><td class="num">74</td></tr>
-<tr><td>12 × 12 ft</td><td class="num">48.00</td><td class="num">1.78</td><td class="num">88</td></tr>
-<tr><td>16 × 16 ft</td><td class="num">85.33</td><td class="num">3.16</td><td class="num">157</td></tr>
-<tr><td>20 × 20 ft</td><td class="num">133.33</td><td class="num">4.94</td><td class="num">245</td></tr>
+<tr class="load-row" data-l="4" data-w="4" tabindex="0" title="Load this slab in the calculator"><td>4 × 4 ft</td><td class="num">5.33</td><td class="num">0.20</td><td class="num">10</td></tr>
+<tr class="load-row" data-l="6" data-w="6" tabindex="0" title="Load this slab in the calculator"><td>6 × 6 ft</td><td class="num">12.00</td><td class="num">0.44</td><td class="num">22</td></tr>
+<tr class="load-row" data-l="8" data-w="8" tabindex="0" title="Load this slab in the calculator"><td>8 × 8 ft</td><td class="num">21.33</td><td class="num">0.79</td><td class="num">40</td></tr>
+<tr class="load-row" data-l="10" data-w="10" tabindex="0" title="Load this slab in the calculator"><td>10 × 10 ft</td><td class="num">33.33</td><td class="num">1.23</td><td class="num">62</td></tr>
+<tr class="load-row" data-l="10" data-w="12" tabindex="0" title="Load this slab in the calculator"><td>10 × 12 ft</td><td class="num">40.00</td><td class="num">1.48</td><td class="num">74</td></tr>
+<tr class="load-row" data-l="12" data-w="12" tabindex="0" title="Load this slab in the calculator"><td>12 × 12 ft</td><td class="num">48.00</td><td class="num">1.78</td><td class="num">88</td></tr>
+<tr class="load-row" data-l="16" data-w="16" tabindex="0" title="Load this slab in the calculator"><td>16 × 16 ft</td><td class="num">85.33</td><td class="num">3.16</td><td class="num">157</td></tr>
+<tr class="load-row" data-l="20" data-w="20" tabindex="0" title="Load this slab in the calculator"><td>20 × 20 ft</td><td class="num">133.33</td><td class="num">4.94</td><td class="num">245</td></tr>
 </tbody></table></div>
 <p>Thickness matters as much as footprint. That same 10×10 ft slab needs 31 bags at 2 inches thick,
 46 at 3 inches, 62 at 4 inches, 77 at 5 inches and 92 at 6 inches (80 lb bags, 10% waste). Driveways
@@ -307,10 +311,18 @@ function waterLitres(totalKg){ return totalKg * 0.085; }
 
   function fmt(n, d){ return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 
+  function currency(){ return units==="us" ? "$" : "£"; }
+  function resetYield(){
+    var bag = BAG_SIZES[$("bag-size").value];
+    $("yield-bag").value = units==="us" ? bag.yieldCuFt : Math.round(bag.yieldCuFt/CUFT_PER_M3*10000)/10000;
+    $("yield-unit").textContent = units==="us" ? "(cu ft, printed on the bag)" : "(m³, printed on the bag)";
+  }
   function update(){
     var vol = volumeCuFt(), waste = Math.min(100, Math.max(0, num("waste")));
     var key = $("bag-size").value, bag = BAG_SIZES[key];
-    var bags = bagsNeeded(vol, waste, bag.yieldCuFt);
+    var yieldIn = num("yield-bag");
+    var yieldCuFt = yieldIn > 0 ? (units==="us" ? yieldIn : yieldIn*CUFT_PER_M3) : bag.yieldCuFt;
+    var bags = bagsNeeded(vol, waste, yieldCuFt);
     var volW = vol * (1 + waste/100);
     $("res-bags").textContent = bags.toLocaleString("en-US");
     $("res-bags-what").textContent = "× " + bag.label + " bags";
@@ -326,11 +338,11 @@ function waterLitres(totalKg){ return totalKg * 0.085; }
     } else { $("res-pallet-row").hidden = true; }
     var priceBag = num("price-bag"), priceRm = num("price-rm");
     if(priceBag>0){ $("res-cost-row").hidden=false;
-      $("res-cost").textContent = fmt(bags*priceBag,2)+" ("+bags+" × "+fmt(priceBag,2)+")";
+      $("res-cost").textContent = currency()+fmt(bags*priceBag,2)+" ("+bags+" × "+currency()+fmt(priceBag,2)+")";
     } else $("res-cost-row").hidden = true;
     if(priceRm>0){ $("res-rm-row").hidden=false;
       var rmVol = units==="us" ? vol/CUFT_PER_CUYD : vol/CUFT_PER_M3;
-      $("res-rm").textContent = fmt(rmVol*priceRm,2)+" + delivery / short-load fees";
+      $("res-rm").textContent = currency()+fmt(rmVol*priceRm,2)+" + delivery / short-load fees";
     } else $("res-rm-row").hidden = true;
 
     var order = ["80lb","60lb","50lb","40lb","25kg","20kg"], rows = "";
@@ -377,7 +389,9 @@ function waterLitres(totalKg){ return totalKg * 0.085; }
       s.textContent = u==="us" ? "(ft)" : "(metres)"; });
     document.querySelectorAll("[data-u='thick']").forEach(function(s){
       s.textContent = u==="us" ? "(inches)" : "(cm)"; });
-    $("rm-unit").textContent = u==="us" ? "(per cubic yard, optional)" : "(per cubic metre, optional)";
+    $("rm-unit").innerHTML = u==="us" ? "(per cubic yard, <span data-currency>$</span>, optional)" : "(per cubic metre, <span data-currency>£</span>, optional)";
+    document.querySelectorAll("[data-currency]").forEach(function(el){ el.textContent = currency(); });
+    resetYield();
     update();
   }
   $("unit-us").addEventListener("click", function(){ setUnits("us"); });
@@ -385,6 +399,44 @@ function waterLitres(totalKg){ return totalKg * 0.085; }
 
   document.querySelectorAll(".calc input, .calc select").forEach(function(el){
     el.addEventListener("input", update); el.addEventListener("change", update);
+  });
+  $("bag-size").addEventListener("change", function(){ resetYield(); update(); });
+
+  $("copy-result").addEventListener("click", function(){
+    var lines = ["Concrete Bag Calculator result",
+      $("res-bags").textContent + " " + $("res-bags-what").textContent,
+      "Concrete volume (net): " + $("res-vol").textContent,
+      "With waste allowance: " + $("res-vol-w").textContent,
+      "Total dry weight: " + $("res-weight").textContent,
+      "Approx. mixing water: " + $("res-water").textContent];
+    if(!$("res-cost-row").hidden) lines.push("Bag cost: " + $("res-cost").textContent);
+    if(!$("res-rm-row").hidden) lines.push("Ready-mix cost: " + $("res-rm").textContent);
+    lines.push("https://concretebagcalculator.github.io/");
+    var text = lines.join("\n"), btn = $("copy-result");
+    function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy result"; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  $("print-result").addEventListener("click", function(){ window.print(); });
+
+  document.querySelectorAll(".load-row").forEach(function(row){
+    function load(){
+      document.querySelector('.tabs button[data-mode="slab"]').click();
+      var l = parseFloat(row.getAttribute("data-l")), w = parseFloat(row.getAttribute("data-w"));
+      if(units==="us"){ $("slab-l").value = l; $("slab-w").value = w; $("slab-t").value = 4; }
+      else { $("slab-l").value = Math.round(l*M_PER_FT*100)/100; $("slab-w").value = Math.round(w*M_PER_FT*100)/100; $("slab-t").value = 10.16; }
+      $("slab-q").value = 1; $("waste").value = 10; $("bag-size").value = "80lb"; resetYield(); update();
+      document.querySelector(".calc").scrollIntoView({behavior:"smooth"});
+    }
+    row.addEventListener("click", load);
+    row.addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); load(); } });
   });
   update();
 })();
